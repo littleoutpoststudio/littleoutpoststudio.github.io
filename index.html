@@ -25,11 +25,19 @@
     <h1>Mochi Flip</h1>
     <p>Sort cute mochi, flip the jars and blast your way through 150 puzzle levels!</p>
     <span class="soon">Coming soon to Google Play</span>
-    <div class="buttons" id="wait">
-      <a class="button" href="mailto:littleoutpoststudio@gmail.com?subject=Tell%20me%20when%20Mochi%20Flip%20is%20out&amp;body=Hi!%20Please%20email%20me%20when%20Mochi%20Flip%20is%20on%20Google%20Play.">Email me when it's out</a>
+    <form class="signup" id="wait" action="https://docs.google.com/forms/d/e/1FAIpQLSeLOViHX1k4yhjaDa1IIj2rhjDzwCjtzxA-fh2fN2zxGcuMIw/formResponse" method="post" target="signup-frame">
+      <label for="signup-email">Want to know when it's out?</label>
+      <div class="signup-row">
+        <input id="signup-email" type="email" name="entry.809851506" placeholder="Your email address" autocomplete="email" required>
+        <button class="button" type="submit">Email me when it's out</button>
+      </div>
+      <p class="signup-done" id="signup-done" role="status" hidden></p>
+    </form>
+    <iframe name="signup-frame" id="signup-frame" title="Sign-up" hidden></iframe>
+    <p class="note">We write to you once, on launch day, and then delete your address. <a href="privacy.html">Privacy</a></p>
+    <div class="buttons">
       <a class="button light" href="https://www.youtube.com/@littleoutpoststudio">Watch on YouTube</a>
     </div>
-    <p class="note">The button opens your email app. Just press send, and we will write to you once when the game is out.</p>
   </div>
 
   <section>
@@ -77,5 +85,24 @@
     <br><a href="press.html">Press kit</a><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy policy</a><a href="mailto:littleoutpoststudio@gmail.com">Contact</a>
   </div>
 </footer>
+<script>
+// The sign-up box sends the address to our Google Form without leaving the page.
+(function () {
+  var form = document.getElementById('wait'), frame = document.getElementById('signup-frame'),
+      done = document.getElementById('signup-done'), sent = false;
+  function say(text) { done.textContent = text; done.hidden = false; }
+  form.addEventListener('submit', function (e) {
+    if (navigator.onLine === false) { e.preventDefault(); say('You seem to be offline. Please try again.'); return; }
+    sent = true;
+    say('Sending...');
+  });
+  frame.addEventListener('load', function () {
+    if (!sent) return;
+    sent = false;
+    form.reset();
+    say("Thank you! You're on the list.");
+  });
+})();
+</script>
 </body>
 </html>

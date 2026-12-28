@@ -42,6 +42,14 @@ nav a:hover, nav a[aria-current] { color: var(--gold); }
 .button.light { background: var(--cream); }
 .button:hover { transform: translate(1px, 1px); box-shadow: 3px 3px 0 #000; }
 
+/* Waiting list box */
+.signup { width: min(32em, 100%); margin: 1.6em auto 0; }
+.signup label { display: block; margin-bottom: .6em; font-weight: 700; color: var(--cream); }
+.signup-row { display: flex; gap: .8em; flex-wrap: wrap; justify-content: center; }
+.signup input { flex: 1 1 13em; min-width: 0; padding: .75em 1.2em; border-radius: 99px; border: 2px solid #000; font: inherit; color: var(--ink); background: #fff; }
+.signup button { font: inherit; font-weight: 700; cursor: pointer; }
+.signup-done { margin: .8em 0 0; font-weight: 700; color: var(--gold); }
+
 section { padding: 2.6em 0; }
 h2 { font-size: 1.7em; text-align: center; margin: 0 0 1.1em; color: var(--cream); }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14em, 1fr)); gap: 1.2em; }
