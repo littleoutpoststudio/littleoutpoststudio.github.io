@@ -42,6 +42,10 @@ nav a:hover, nav a[aria-current] { color: var(--gold); }
 .button.light { background: var(--cream); }
 .button:hover { transform: translate(1px, 1px); box-shadow: 3px 3px 0 #000; }
 
+/* Social links under the sign-up box */
+.social { gap: .7em; }
+.social .button { padding: .5em 1.1em; font-size: .95em; }
+
 /* Waiting list box */
 .signup { width: min(32em, 100%); margin: 1.6em auto 0; }
 .signup label { display: block; margin-bottom: .6em; font-weight: 700; color: var(--cream); }
